@@ -14,9 +14,6 @@ and grants no access.
 
 ## Hosting
 
-Do not publish this version before the first release of the Meshifact app. Its button opens the app,
-and its download link has to lead to a release that includes it.
-
 Publish the `main` branch of this repository with GitHub Pages. Every network uses that page unless
 told otherwise. To use your own, host `index.html` on any static host and run:
 
