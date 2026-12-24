@@ -18,7 +18,7 @@ body { margin:0; background:var(--ground); color:var(--text); font:400 15px/22px
 main { max-width:400px; margin:0 auto; padding:16vh 24px 40px } .logo { display:block; width:40px; height:40px }
 h1 { font-size:22px; line-height:30px; font-weight:600; margin:16px 0 8px } p { margin:0 0 20px; color:var(--dim) } a { color:inherit }
 .btn { display:inline-block; margin-bottom:20px; padding:8px 16px; border-radius:4px; background:var(--text); color:var(--ground); text-decoration:none }
-.small { font-size:13px; line-height:19px }
+.small { font-size:13px; line-height:19px } code { overflow-wrap:anywhere }
 a:focus-visible { outline:2px solid var(--copper); outline-offset:2px } [hidden] { display:none }
 </style>
 </head>
@@ -28,17 +28,18 @@ a:focus-visible { outline:2px solid var(--copper); outline-offset:2px } [hidden]
   <h1 id="title">This link is incomplete</h1>
   <p id="note">Ask for it again.</p>
   <a id="open" class="btn" hidden>Open Artifact in Meshifact</a>
-  <p>Meshifact is not installed? <a href="https://github.com/Meshifact/node/releases/latest">Download Meshifact</a>, then ask your team for an invite.</p>
-  <p id="help" class="small" hidden>If you run Meshifact without the installer, <a id="local">open it on the standard port</a>.</p>
+  <p>Meshifact shares artifacts directly between a team's computers. This link opens in the Meshifact app, on a computer that has joined the team's network.</p>
+  <p>You do not have it yet? <a href="https://github.com/Meshifact/node/releases/latest">Download Meshifact</a>, then ask your team for an invite.</p>
+  <p id="command" class="small" hidden>If you only use the meshifact command, run <code id="pull"></code></p>
 </main>
 <script>
 // The build key sits after "#", which browsers never send, so whoever hosts this page cannot see it.
 const update = () => {
   const key = /^#\/b\/([0-9a-f]{32})$/.exec(location.hash)?.[1];
-  document.getElementById("open").hidden = document.getElementById("help").hidden = !key;
+  document.getElementById("open").hidden = document.getElementById("command").hidden = !key;
   if (key) {
     document.getElementById("open").href = `meshifact://b/${key}/download`;
-    document.getElementById("local").href = `http://127.0.0.1:4310/b/${key}`;
+    document.getElementById("pull").textContent = `meshifact pull ${key}`;
     document.getElementById("title").textContent = "Someone shared an artifact with you";
     document.getElementById("note").textContent = "Meshifact opens and downloads it to this computer.";
   }
