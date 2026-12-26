@@ -30,18 +30,23 @@ a:focus-visible { outline:2px solid var(--copper); outline-offset:2px } [hidden]
   <a id="open" class="btn" hidden>Open Artifact in Meshifact</a>
   <p>Meshifact shares artifacts directly between a team's computers. This link opens in the Meshifact app, on a computer that has joined the team's network.</p>
   <p>You do not have it yet? <a href="https://github.com/Meshifact/releases/releases/latest">Download Meshifact</a>, then ask your team for an invite.</p>
-  <p id="command" class="small" hidden>If you only use the meshifact command, run <code id="pull"></code></p>
+  <p id="command" class="small" hidden>If you only use the meshifact command, run <code id="pull"></code><span id="then" hidden>, check the publisher, then run <code>meshifact pull</code> with the full key it shows.</span></p>
 </main>
 <script>
 // The build key sits after "#", which browsers never send, so whoever hosts this page cannot see it.
 const update = () => {
-  const key = /^#\/b\/([0-9a-f]{32})$/.exec(location.hash)?.[1];
+  const key = /^#\/b\/([0-9a-f]{8,32})$/.exec(location.hash)?.[1];
+  // Part of a key can be forged, so nothing here downloads by it without saying who published it.
+  const whole = key?.length === 32;
+  document.getElementById("then").hidden = whole;
   document.getElementById("open").hidden = document.getElementById("command").hidden = !key;
   if (key) {
     document.getElementById("open").href = `meshifact://b/${key}/download`;
-    document.getElementById("pull").textContent = `meshifact pull ${key}`;
+    document.getElementById("pull").textContent = `meshifact ${whole ? "pull" : "show"} ${key}`;
     document.getElementById("title").textContent = "Someone shared an artifact with you";
-    document.getElementById("note").textContent = "Meshifact opens and downloads it to this computer.";
+    document.getElementById("note").textContent = whole
+      ? "Meshifact opens and downloads it to this computer."
+      : "Meshifact shows what it is and who published it before downloading. Needs Meshifact 0.3.3 or later.";
   }
 };
 addEventListener("hashchange", update);
